@@ -2,7 +2,20 @@
 
 Status journal for the **Antithesis** engagement on this repository (Antithesis internal client name: **pragma**).
 
-These pages are authored by Antithesis staff. They are separate from the CF [development logbook](Logbook-July-2026).
+These pages are authored by **Antithesis staff**. They are separate from the CF [development logbook](Logbook-July-2026).
+
+## Format — Antithesis owns it
+
+**Bring your own format.** CF does **not** prescribe sections, tables, or a report template.
+
+Produce the weekly markdown with **your own Antithesis-owned skill / tooling**, then publish that file here. Whatever structure you already use for pragma status is fine, as long as the page is public-safe (see [Rules](#rules)).
+
+CF only owns:
+
+- **Where** it lives (this wiki, one page per ISO week)
+- **When** it is due (Thursday before Discord)
+- **Safety** (no authenticated report URLs / secrets)
+- **Optional uploader** that writes your file to the wiki and updates this index
 
 ## Cadence
 
@@ -16,33 +29,31 @@ These pages are authored by Antithesis staff. They are separate from the CF [dev
 - Collaborators with **Write** on `cardano-foundation/cardano-node-antithesis` can edit the wiki.
 - Contact CF maintainers if you need an invite.
 
-## Tooling (preferred)
+## Tooling (optional CF uploader)
+
+Publishes **your** markdown as-is. It does not generate report content or impose a template.
 
 - **Agent skill:** [antithesis-wiki-report](https://github.com/cardano-foundation/cardano-node-antithesis/tree/main/tools/antithesis-wiki-report) — [SKILL.md](https://github.com/cardano-foundation/cardano-node-antithesis/blob/main/tools/antithesis-wiki-report/SKILL.md)
 - **Uploader:** [scripts/upload-report.sh](https://github.com/cardano-foundation/cardano-node-antithesis/blob/main/tools/antithesis-wiki-report/scripts/upload-report.sh)
 
-From a clone of this repository:
-
 ```bash
-# scaffold this ISO week
-tools/antithesis-wiki-report/scripts/upload-report.sh init \
-  --authors "Your Name (@github)"
-
-# edit Antithesis-Report-YYYY-Www.md, then publish
+# 1. Generate the body with Antithesis's own skill (your format)
+# 2. Publish that file:
 tools/antithesis-wiki-report/scripts/upload-report.sh publish \
+  --week 2026-W31 \
   --authors "Your Name (@github)" \
-  Antithesis-Report-YYYY-Www.md
+  path/to/your-report.md
 ```
 
-Optional: symlink the skill into `~/.claude/skills/antithesis-wiki-report` for slash-command discovery.  
+Optional: symlink the CF skill into `~/.claude/skills/antithesis-wiki-report` for slash-command discovery.  
 The script updates the week page, this index, and the sidebar, and **rejects authenticated report URLs**.
 
 ## Rules
 
 1. **No authenticated Antithesis report URLs.** Those URLs embed short-lived tokens. Use **run IDs** only; CF opens reports from the tenant UI.
 2. Keep the page public-safe: no secrets, no SSO cookies, no private customer data beyond what belongs in this public repo.
-3. Prefer links to GitHub issues/PRs for work items over long prose.
-4. When the week is done, add a row to the **Index** below and a sidebar link if the year section needs it.
+3. Prefer links to GitHub issues/PRs for work items when relevant.
+4. Page filename must be `Antithesis-Report-YYYY-Www` so the index and sidebar stay consistent. The uploader enforces that naming when you pass `--week`.
 
 ## Index
 
@@ -52,48 +63,5 @@ The script updates the week page, this index, and the sidebar, and **rejects aut
 
 ## How to start a new week
 
-1. Copy the [template](#template) into a new page named `Antithesis-Report-YYYY-Www`.
-2. Fill metadata and sections (leave unused sections as `—` rather than deleting them).
-3. Add a row to the **Index** on this page.
-4. Add a link under **Antithesis reports** in [_Sidebar](_Sidebar).
-
-## Template
-
-Copy everything below the line into the new week page.
-
----
-
-```markdown
-# Antithesis platform report — YYYY-Www
-
-**Authors:** Name (@github)  
-**Period:** YYYY-MM-DD → YYYY-MM-DD (UTC)  
-**Client / engagement:** pragma (Cardano Foundation / cardano-node-antithesis)
-
-## 1. Runs executed
-
-| When (UTC) | Test / directory | Commit | Status | Failing props | Run ID |
-|---|---|---|---|---|---|
-| | | | | | |
-
-## 2. New / notable findings
-
-- Property or symptom → short description → severity → GH issue if any
-
-## 3. Platform / infra status
-
-- Queue, flakes, access, image pull, composer, Antithesis-side incidents
-- Anything blocking Cardano workloads this week
-
-## 4. Coverage / product progress (Antithesis side)
-
-- New capabilities, template changes, tooling, SLA notes
-
-## 5. Asks for CF / open questions
-
-- Concrete asks (owner if known)
-
-## 6. Next week
-
-- Planned runs and focus areas
-```
+1. Run **your** Antithesis skill to produce the weekly markdown (your format).
+2. Publish with `upload-report.sh publish --week YYYY-Www your-file.md`, **or** paste into a new wiki page named `Antithesis-Report-YYYY-Www` and update this index + sidebar by hand.

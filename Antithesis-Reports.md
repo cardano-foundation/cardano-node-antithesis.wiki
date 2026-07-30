@@ -7,8 +7,9 @@ These pages are authored by Antithesis staff. They are separate from the CF [dev
 ## Cadence
 
 - One page per **ISO week**: `Antithesis-Report-YYYY-Www` (example: [Antithesis-Report-2026-W31](Antithesis-Report-2026-W31)).
-- Fill by **Friday** of that week, or by Monday covering the previous week if Friday is missed.
-- Edit the wiki directly (repo Write access is enough). No PR required.
+- **Due every Thursday before the Discord meeting** (covers that ISO week so far; finish the page if anything material lands after the meeting).
+- Missed Thursday: publish before the next meeting rather than skipping the week.
+- Edit the wiki directly (repo Write access is enough), or use the [uploader skill](https://github.com/cardano-foundation/cardano-node-antithesis/tree/main/tools/antithesis-wiki-report). No PR required.
 
 ## Access
 

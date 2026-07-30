@@ -15,6 +15,24 @@ These pages are authored by Antithesis staff. They are separate from the CF [dev
 - Collaborators with **Write** on `cardano-foundation/cardano-node-antithesis` can edit the wiki.
 - Contact CF maintainers if you need an invite.
 
+## Tooling (preferred)
+
+From a clone of this repository:
+
+```bash
+# scaffold this ISO week
+tools/antithesis-wiki-report/scripts/upload-report.sh init \
+  --authors "Your Name (@github)"
+
+# edit Antithesis-Report-YYYY-Www.md, then publish
+tools/antithesis-wiki-report/scripts/upload-report.sh publish \
+  --authors "Your Name (@github)" \
+  Antithesis-Report-YYYY-Www.md
+```
+
+Agent skill: `tools/antithesis-wiki-report/SKILL.md` (symlink into `~/.claude/skills/` if desired).  
+The script updates the week page, this index, and the sidebar, and **rejects authenticated report URLs**.
+
 ## Rules
 
 1. **No authenticated Antithesis report URLs.** Those URLs embed short-lived tokens. Use **run IDs** only; CF opens reports from the tenant UI.

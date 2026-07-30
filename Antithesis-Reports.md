@@ -17,6 +17,9 @@ These pages are authored by Antithesis staff. They are separate from the CF [dev
 
 ## Tooling (preferred)
 
+- **Agent skill:** [antithesis-wiki-report](https://github.com/cardano-foundation/cardano-node-antithesis/tree/main/tools/antithesis-wiki-report) — [SKILL.md](https://github.com/cardano-foundation/cardano-node-antithesis/blob/main/tools/antithesis-wiki-report/SKILL.md)
+- **Uploader:** [scripts/upload-report.sh](https://github.com/cardano-foundation/cardano-node-antithesis/blob/main/tools/antithesis-wiki-report/scripts/upload-report.sh)
+
 From a clone of this repository:
 
 ```bash
@@ -30,7 +33,7 @@ tools/antithesis-wiki-report/scripts/upload-report.sh publish \
   Antithesis-Report-YYYY-Www.md
 ```
 
-Agent skill: `tools/antithesis-wiki-report/SKILL.md` (symlink into `~/.claude/skills/` if desired).  
+Optional: symlink the skill into `~/.claude/skills/antithesis-wiki-report` for slash-command discovery.  
 The script updates the week page, this index, and the sidebar, and **rejects authenticated report URLs**.
 
 ## Rules

@@ -59,7 +59,7 @@ The script updates the week page, this index, and the sidebar, and **rejects aut
 
 | Week | Period (UTC) | Authors | Status |
 |---|---|---|---|
-| [2026-W31](Antithesis-Report-2026-W31) | 2026-07-27 → 2026-08-02 | — | stub |
+| [2026-W31](Antithesis-Report-2026-W31) | 2026-07-27 → 2026-08-02 | Asghar Musani (@asgharmusani-antithesis-dev) | published |
 | [2026-W30](Antithesis-Report-2026-W30) | 2026-07-20 → 2026-07-26 | Asghar Musani (@asgharmusani-antithesis-dev) | published |
 
 ## How to start a new week

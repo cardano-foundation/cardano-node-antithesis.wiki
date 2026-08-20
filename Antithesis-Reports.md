@@ -59,6 +59,7 @@ The script updates the week page, this index, and the sidebar, and **rejects aut
 
 | Week | Period (UTC) | Authors | Status |
 |---|---|---|---|
+| [2026-W33](Antithesis-Report-2026-W33) | 2026-08-10 → 2026-08-16 | Asghar Musani (@asgharmusani-antithesis-dev) | published |
 | [2026-W32](Antithesis-Report-2026-W32) | 2026-08-03 → 2026-08-09 | Asghar Musani (@asgharmusani-antithesis-dev) | published |
 | [2026-W31](Antithesis-Report-2026-W31) | 2026-07-27 → 2026-08-02 | Asghar Musani (@asgharmusani-antithesis-dev) | published |
 | [2026-W30](Antithesis-Report-2026-W30) | 2026-07-20 → 2026-07-26 | Asghar Musani (@asgharmusani-antithesis-dev) | published |

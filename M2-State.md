@@ -1,86 +1,88 @@
 # M2 — Amaru tested routinely under fault injection
 
-State — Updated: 2026-08-22
+State — Updated: 2026-08-23
 
 Legend: ✅ done · 🟡 active/next · ⏳ queued · ⛔ blocked · ❓ unknown
 
-> 🟡 **Active after operator resume at 2026-08-22T09:54:57Z.** The cna#205
-> epic owner acknowledged the wake, retired obsolete windows, reconciled both
-> exact-head hosted conclusions, and resumed the critical path. PR#230 is now
-> merged; PR#96 remains at its non-rewritten hosted-red head while final re-cut
-> S-095-CI-02 replaces the failed line-based proof with a semantic one.
+> 🟡 **The `amaru` session resumed at 2026-08-23T09:28:48Z.** The release
+> applies only to its six preserved seats; every other machine session remains
+> parked. The exact cold snapshot was verified before wake. The #95 campaign is
+> safely mirrored at `890cf44`; PR #96 has now fast-forwarded from prior head
+> `fd6b100` to exact audited head `4e9382e`. Its first hosted run was voided by
+> a machine capacity stop; all runners are stopped pending the new start bar.
 
 ```mermaid
 flowchart LR
-    pause["✅ operator pause held<br/>2026-08-21 14:29Z"] --> resume["🟡 resume authorized<br/>2026-08-22 09:54Z"]
-    ladder["✅ controller repair ladder"] --> atomic["✅ atomic peer-snapshot bump<br/>cna#227 / PR#228"]
-    atomic --> fire4["✅ fire-4 reached a later boundary<br/>honest pre-launch red"]
-    fire4 --> observe["✅ PR#230 merged<br/>head a76330b → 64024b9<br/>cna gate half met"]
-    fire4 --> gitinfo["✅ ab#88 / PR#89<br/>deterministic git identity"]
-    gitinfo --> archives["✅ ab#91 / PR#92<br/>tar.zst consumption"]
-    archives --> noroute["✅ ab#94 placement<br/>no stock route, packet preserved"]
-    noroute --> patch95["🟡 final semantic proof re-cut<br/>S-095-CI-02<br/>PR#96 stays fd6b100"] --> fire5["⏳ green accepted head<br/>exact fixture green · PR#96 merged"]
-    observe --> fire5
-    fire5 --> launch["⏳ first full image handoff<br/>and one-hour Antithesis launch"]
-    launch --> streak["⏳ seven consecutive unattended days<br/>0/7"] --> audit["⏳ published-artifact outcome audit"]
-    capacity["✅ store admission recovered<br/>realizing gates green; token released"] --> t75["✅ t75 slice 4<br/>audited, pushed, hosted green"]
-    t75 --> handoff79["⏳ ab#79 remainder<br/>live PR held for #95 merge"] --> hardening["⏳ cna#212 → #208 → #207 remainder → #206"] --> streak
-    unknown["❓ production layers beyond bootstrap validation<br/>remain unprobed"] -.-> launch
+    pause["✅ OMNIA pause held<br/>cold snapshot aeedd035"] --> release["✅ amaru-only release<br/>2026-08-23 09:28Z"]
+    cna["✅ cna fire-gate half<br/>PR #230 → 64024b9"] --> merge95
+    release --> ci1["✅ S-095-CI-01<br/>line proof rejected"]
+    ci1 --> ci2["✅ S-095-CI-02 source repair<br/>check proved unreachable"]
+    ci2 --> ci3["✅ S-095-CI-03 one-shot<br/>gate + fresh audit pass"]
+    ci3 --> runners["✅ PR #96 → 4e9382e<br/>normal fast-forward"]
+    runners --> void["✅ run 32633115568 void<br/>machine capacity stop"]
+    void --> hosted["⛔ all runners stopped<br/>start bar 96.64 GB"]
+    hosted --> fixture["⏳ fresh Build + Live green<br/>unchanged PR #93 fixture"]
+    fixture --> merge95["⏳ guard-merge PR #96"]
+    merge95 --> fire["⏳ one lawful production fire"]
+    fire --> streak["⏳ seven unattended successful days<br/>0/7"]
+    streak --> audit["⏳ published-artifact outcome audit"]
+    t75["⏳ PR #76 remainder<br/>parked at b7d835a"] --> hardening["⏳ #212 → #208 → #207 → #206"] --> streak
+    merge95 --> t75
+    unknown["❓ production layers beyond bootstrap<br/>not yet probed"] -.-> fire
 ```
 
-Fire-4, controller run
-[32470212421](https://github.com/cardano-foundation/cardano-node-antithesis/actions/runs/32470212421),
-live-proved the atomic peer-snapshot fix, then failed closed because candidate
-CI was observed only three seconds after push. The subsequent fixes isolated
-and repaired each later Amaru packaging boundary without an image handoff or
-Antithesis spend. The milestone streak remains **0/7**.
-
-Today's scheduled run
+The cna half is complete: PR #230 accepted head `a76330b` passed all nine
+guards and merged as `64024b9`. The 2026-08-22 scheduled controller run
 [32551716188](https://github.com/cardano-foundation/cardano-node-antithesis/actions/runs/32551716188)
-ran before PR#230 merged, on old cna main head `9094d54`. Candidate creation
-succeeded, but exact-head checks were not uniquely successful; terminal was
-`bootstrap-checks: exact-head-checks-failed`. No image was published and no
-Antithesis launch occurred. This is a real red, not a missing receipt.
+ran on older cna main and failed honestly before launch at
+`bootstrap-checks: exact-head-checks-failed`. It published no image, launched
+no Antithesis run, and spent no allowance.
 
-At resume, both parked hosted conclusions were reconciled from their exact
-heads. The next production fire is now gated only by amaru-bootstrap#95:
+The remaining fire-gate leg is
+[amaru-bootstrap PR #96](https://github.com/lambdasistemi/amaru-bootstrap/pull/96):
 
-- [PR#230](https://github.com/cardano-foundation/cardano-node-antithesis/pull/230)
-  reconciled exact head `a76330b` with all nine guard contexts satisfied,
-  including Compose smoke success. It merged as `64024b9`; issues #229 and
-  #231 are closed and the Cardano-node Antithesis half of the fire gate is met.
-- [amaru-bootstrap PR#96](https://github.com/lambdasistemi/amaru-bootstrap/pull/96)
-  carries the SHA-bound, repository-versioned custom-network era-history patch
-  with executable retirement. Final independent audit passed all eight
-  blocking rows with no residuals. Exact squashed head `fd6b100` is pushed.
-  The already-started hosted run returned red while the pause propagated. The
-  Two forward-correction submissions left both carried discovery-ordering
-  properties open, so the epic owner authorized final in-lane re-cut
-  S-095-CI-02. Its frozen proof shape is semantic/behavioral and must kill both
-  mutant classes by construction; rejected `80c2fcf` and all prior instruments
-  are read-only. If either property remains open at terminal, there is no third
-  campaign and the carried patch escalates under A-EPIC-003. Hosted live proof
-  and the byte-unchanged
-  [PR#93 fixture](https://github.com/lambdasistemi/amaru-bootstrap/pull/93)
-  remain required before merge.
+- PR branch head is exact audited candidate `4e9382e`, fast-forwarded without
+  force from prior `fd6b100`; it is not merge-ready while hosted proof runs.
+- Degraded root RAID made local-only state unsafe, so the three recut commits
+  were preserved on separate safety branch
+  `ci/95-carried-era-history-patch-recut-ci-02`, exact `890cf44`. That ref is
+  evidence, not acceptance, and did not advance the PR.
+- The first campaign's line-based proof could not kill two semantic mutant
+  classes and is retired. The second campaign closed its source-level gaps,
+  but final audit `d6568ac9` proved the semantic check never ran because
+  `.github/workflows/ci.yml` omitted `amaru-local-first-semantic` from its
+  executed list.
+- A-EPIC-004's final observability-only correction changed the one workflow
+  registration line. Candidate `4e9382e` passed its immutable gate and fresh
+  audit with zero findings/residuals (report `d82e0c21`). Fresh owner `%7232`
+  and auditor `%7234` replaced terminal predecessors only after their evidence
+  was preserved.
+- Machine answer `A-amaru-s095-ci03-one-runner-20260823.md` authorized one
+  serial runner, but hosted run
+  [32633115568](https://github.com/lambdasistemi/amaru-bootstrap/actions/runs/32633115568)
+  consumed enough transient store that the machine stopped it. Follow-up
+  answer `A-amaru-runner-stopped-and-recovery-boundary-20260823.md` classifies
+  the run as VOID, not product failure: the Build step was cancelled and Live
+  Producer skipped. Candidate `4e9382e` remains valid.
+- The measured Build Gate transient is about 30 GiB. All ten runners are now
+  stopped. A fresh run may start only with at least `96636764160 B` available
+  and zero other live Nix builds. The machine owner remeasures and restarts
+  unprompted; this subtree does not poll or re-request.
+- Closed
+  [PR #93](https://github.com/lambdasistemi/amaru-bootstrap/pull/93) head
+  `b52ca563` remains the byte-unchanged live fixture and must finish fully
+  green, including Live Producer, before PR #96 may merge.
 
-Amaru-bootstrap#88/PR#89 and #91/PR#92 are merged as `80b71cc` and
-`8e17e68`. Issue #94 proved no stock in-repo route and closed
-packet-delivered; its operator packet remains local and nothing was published
-upstream.
+All ten runners are stopped. The previous 60 GB cutoff was withdrawn because it
+could only fire after a ~30 GiB Build Gate had already crossed the floor. The
+new machine-owned boundary is the exact 96.64 GB start bar plus zero concurrent
+Nix builds. No second runner, other repo, merge, fixture run, or fire is
+authorized.
 
-The t75 handoff slice remains accepted at `b7d835a`, independently audited,
-pushed, and hosted-green. The ab#79 remainder is parked; its live-PR phase
-remains held until #95 merges and the exact fixture is green.
+PR #76 remains at `b7d835a`: its accepted slice is pushed and current hosted
+contexts are green, but its App probe, publication leg, and finalization are
+unfinished. The t75 lane stays parked behind #95 and is not merge-ready.
 
-Window cleanup is complete. Terminal #94, merged #91, and post-merge #229/#231
-windows were retired with their runtime roots archived; no worktree or runtime
-evidence was deleted. Four windows remain: the milestone desk, cna#205 epic
-owner, active #95 ticket owner, and parked/queued t75 owner. The epic owner has
-one foreground wait on S-095-CI-02/t95; the retired t231 lane is no longer a
-wait target. Today's scheduled fire is reconciled above.
-
-The frozen seven-consecutive-day outcome cannot finish by the current
-2026-08-28 due date because the first 2026-08-21 eligible attempt was red.
-Preserve the acceptance test and reforecast the date only after the first
-successful full-path fire establishes day 1; never waive the streak.
+Milestone completion is unchanged: the first real full-path launch starts day
+1, then seven consecutive unattended successful daily observations and the
+published-artifact audit are required. Current streak: **0/7**.

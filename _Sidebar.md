@@ -7,6 +7,7 @@
 
 - [Index](Antithesis-Reports)
 - 2026
+  - [W34](Antithesis-Report-2026-W34)
   - [W33](Antithesis-Report-2026-W33)
   - [W32](Antithesis-Report-2026-W32)
   - [W31](Antithesis-Report-2026-W31)

@@ -1,6 +1,7 @@
 **Logbook**
 
 - 2026
+  - [August](Logbook-August-2026)
   - [July](Logbook-July-2026)
 
 **Antithesis reports**

@@ -3,9 +3,9 @@
   "title": "M2 — Amaru tested routinely under fault injection",
   "milestoneUrl": "https://github.com/cardano-foundation/cardano-node-antithesis/milestone/2",
   "wikiUrl": "https://github.com/cardano-foundation/cardano-node-antithesis/wiki/M2-State",
-  "updatedAt": "2026-09-07T11:53:53Z",
+  "updatedAt": "2026-09-07T13:48:00Z",
   "operationalState": "running",
-  "summary": "M2 ownership is restored and the Daily Amaru lane is active, but the product outcome remains 0/7 unattended successful days. PR #239 is merged on cna main 6711c4ab8fe02f6418897b73bf42ca41e6efa697; the first scheduled run carrying it is due on 2026-09-08. The latest cardano-node testnet run completed 180 minutes with 68/69 properties passing; its only failure is the known stale-image property, whose issue-236 implementation/disposition remains an operator decision.",
+  "summary": "Operator-directed one-week delivery reset, Sep 7: first real one-hour Amaru run by Sep 9 14:00 UTC; daily scheduling and failure handling by Sep 11; verified unattended delivery by Sep 14 14:00 UTC. These are deadlines, not achieved outcomes: M2 remains 0/7. Reuse the existing path and connect its smallest missing pieces; comprehensive frameworks and unrelated Cardano-node work are deferred. The chart below retains the full M2 assurance scope, NOT the critical path for this week's reduced delivery. The governing recovery plan is https://github.com/cardano-foundation/cardano-node-antithesis/blob/milestones/.milestones/2/delivery-plan.md . Product observations below were checked earlier on Sep 7; this update changes priority, not run evidence.",
   "groups": [
     {
       "id": "daily-path",
@@ -47,7 +47,7 @@
       "state": "in-progress",
       "summary": "The controller runs on schedule and produced the validated Amaru candidate behind bootstrap PR #113. The last five scheduled controller runs are red; PR #239 removed the observation-window false negative and moved cna main to 6711c4ab8fe02f6418897b73bf42ca41e6efa697.",
       "acceptance": "On an Amaru-main change, one scheduled daily run enters the candidate path unattended; unchanged days are observably safe no-ops and failed attempts remain loud red.",
-      "next": "Read the 2026-09-08 scheduled run when it completes; do not force or rerun it.",
+      "next": "Recover the actual executable sequence and connect the smallest missing joins now; also read the Sep 8 schedule. Do not wait for the schedule as the sole workstream or force a rerun.",
       "dependencies": [],
       "evidence": [
         {
@@ -90,7 +90,7 @@
       "state": "in-progress",
       "summary": "Bootstrap PR #113 head 0fa91d18e98e6593079012135df8b72e61a337eb is open with Build Gate, Live Bootstrap Producer and deploy all green. The reusable image-handoff product contract itself is still unpublished because PR #76 remains draft.",
       "acceptance": "A consumer-visible handoff binds tag, digest, source provenance and successful bootstrap checks, and its real publication boundary is exercised.",
-      "next": "After the active observation slice settles, resume #75 from durable state and complete the publication/App-probe contract before #79.",
+      "next": "Complete the minimum exact-digest handoff consumed by the real Amaru harness; reuse #75/#79 work without making full-ticket closure a prerequisite for an integrated run.",
       "dependencies": [
         "M2-S01"
       ],
@@ -127,7 +127,7 @@
       "state": "planned",
       "summary": "Several seam checks are landed, but the complete current-main coverage alarm remains unenforced and #208 has not started.",
       "acceptance": "A discoverable interface census is non-empty, crosses the real boundary, and seeded drift plus mutation controls make the guard fail for the intended reason.",
-      "next": "Commission #208 after the image-handoff contract is available; keep #110 visible as a required proof-instrument repair.",
+      "next": "This week retain a concrete real-image compatibility and progress check. Defer the comprehensive interface-census/mutation framework; this full-assurance story remains open and must not prevent a narrower honestly labelled run.",
       "dependencies": [
         "M2-S02"
       ],
@@ -149,13 +149,13 @@
             "url": "https://github.com/cardano-foundation/cardano-node-antithesis/issues/207"
           }
         ],
-        "note": "The launch step depends on both the published handoff and an interface-drift guard."
+        "note": "Repin-and-launch is the immediate recovery objective. The dependencies below describe full M2 assurance, not a requirement to finish comprehensive frameworks before the week's concrete, honestly labelled real-image run."
       },
       "owner": "cna#205 epic owner",
       "state": "planned",
       "summary": "No M2 Amaru Antithesis launch has occurred yet, so the milestone streak remains 0/7.",
       "acceptance": "The exact validated digest is pinned in the harness and a one-hour fault-enabled Antithesis run is launched unattended with its run identity retained.",
-      "next": "Begin only after M2-S02 and M2-S03 provide their enforced producer and coverage contracts.",
+      "next": "Immediate first-run objective: integrate the validated digest and existing Amaru harness, with concrete compatibility/progress checks, for the Sep 9 checkpoint. Full framework closure is not this week's prerequisite; launch/spend approvals remain required.",
       "dependencies": [
         "M2-S02",
         "M2-S03"
@@ -196,7 +196,7 @@
       "state": "in-progress",
       "summary": "PR #239 is merged, but the latest scheduled run predates it and failed. PR #233 is still draft, so a dead daily schedule is not yet independently alarmed, and the structural slice-fence defect still makes unrelated PR #238 red.",
       "acceptance": "Every terminal path emits a caller-visible cause, a missing schedule is detected externally, per-property results are published, and each detector has a negative control that proves it can fail.",
-      "next": "Use the 2026-09-08 scheduled run as the next observation, then sequence the watchdog and per-property work without forcing a run.",
+      "next": "Deliver minimal durable per-property results and loud missing/failed/partial terminals as part of the daily path. Reuse an adequate alarm; no new general monitoring platform.",
       "dependencies": [
         "M2-S01"
       ],
@@ -228,7 +228,7 @@
       "state": "in-progress",
       "summary": "The active t-unchanged-head slice starts from 6711c4ab8fe02f6418897b73bf42ca41e6efa697. It must preserve asymmetry for failed attempts and quantify over all discovered exit-zero outcomes rather than special-case AWAITING.",
       "acceptance": "A can-fail executable control discovers every exit-zero outcome, proves each records enough state for the next run, and separately proves a failed attempt remains red.",
-      "next": "Let the epic owner supervise the active slice; the M2 desk must not contact its ticket owner or commit owner directly.",
+      "next": "Keep only the repair needed for daily correctness, with prior failures still red. Epic owner checkpoints the active slice safely and preserves frozen evidence before any re-scope.",
       "dependencies": [
         "M2-S01"
       ],
@@ -256,7 +256,7 @@
       "state": "planned",
       "summary": "The current property can include a stale relay in the common-ancestor calculation and overstate the evidence. No active owner or accepted repair is recorded.",
       "acceptance": "Tests keep stale relay lag out of producer fork depth, normalize equivalent host labels, retain a separate relay signal, fail for a real producer divergence at depth k or greater, and bind k to generated genesis.",
-      "next": "Place #140 explicitly in the post-daily-hardening queue or seek an operator priority change; do not let it disappear from M2 again.",
+      "next": "Deferred from this week's delivery; keep OPEN for full M2. Re-enter the critical path only on concrete evidence it blocks the real Amaru run.",
       "dependencies": [],
       "evidence": [
         {
@@ -291,7 +291,7 @@
       "state": "decision",
       "summary": "Scheduled run 34095717978 completed 180 minutes with 68/69 properties passing. Its only failure was Recent software version provided with 12 concrete stale-image counterexamples. PR #238 head b931bd429af37716419f76f8fadcfed9759f3824 is open draft, contains planning work rather than the intended rotation, and its Daily Amaru dry run is red on a structural foreign-slice fence.",
       "acceptance": "A freshly governed candidate updates the intended image identity, the real scheduled testnet run passes the freshness property, and functional properties remain assessed rather than suppressed.",
-      "next": "Operator chooses PR #238 disposition and whether issue #236 receives a fresh standalone ticket owner; no M2 merge or restart is authorised meanwhile.",
+      "next": "Separate operator decision, deferred from the Amaru delivery week. Keep PR #238 unmerged; no implicit restart or closure.",
       "dependencies": [],
       "evidence": [
         {
@@ -326,7 +326,7 @@
       "state": "blocked",
       "summary": "No M2 Amaru Antithesis launch has occurred. The streak cannot start until the image handoff, interface guard, launch, verdict and open signal-integrity contracts are operating together.",
       "acceptance": "Seven consecutive unattended successful daily observations, followed by an independent outcome audit against the published artifact and the complete contract registry.",
-      "next": "Keep the outcome test frozen, start day 1 only on a real full-path scheduled success, and reforecast only after that evidence exists.",
+      "next": "First deliver the reduced daily capability by Sep 14. The seven-successful-day streak and full independent assurance remain separate and unsatisfied; no MILESTONE-COMPLETE claim from the week's delivery.",
       "dependencies": [
         "M2-S04",
         "M2-S05",
@@ -353,7 +353,7 @@
       "state": "standing",
       "summary": "The cron is 04:17Z and recent GitHub schedules have landed around 04:27–04:31Z. cna main moved from fe039ac5582081297b38709a6862083cc2fb6c00 to 6711c4ab8fe02f6418897b73bf42ca41e6efa697 after PR #239, so a fresh attempt is expected but not claimed.",
       "acceptance": "Read the completed schedule event, record its run ID, exact head SHA, terminal and material contract evidence, and perform no rerun or manual dispatch.",
-      "next": "Wait for the scheduled event; the epic owner journals the actual outcome and escalates contradictions to the M2 desk.",
+      "next": "Read Sep 8's scheduled outcome without forcing it, while the integrated implementation proceeds. Escalate any launch or merge authority gap in the first delivery handback.",
       "dependencies": [
         "M2-S01"
       ],
@@ -381,7 +381,7 @@
       "state": "standing",
       "summary": "No upstream issue, PR comment or human-facing publication is authorised for agents. Evidence and open decisions stay in governed journals, handoffs, the home repository milestone branch and this public milestone view. The permanent declared-red registry mechanism is still unenforced and must remain visible as a scheduled gap.",
       "acceptance": "Every new red is classified and packaged for the operator within 24 hours; no agent posts externally; unknowns remain explicit; and a declared red can be cleared only by a recorded decision bound to verified fix evidence.",
-      "next": "Keep the boundary in every child brief, audit externally visible artifacts at each acceptance transition, and commission the declared-red registry after the daily path is operating.",
+      "next": "Keep failures visible and evidence operator-ready; defer the general registry mechanism, not honest reporting or preservation of reds.",
       "dependencies": [],
       "evidence": []
     }

@@ -1,8 +1,8 @@
 # M2 — Amaru tested routinely under fault injection
 
-Last reconciled: **2026-09-07T11:53:53Z**. Team: **RUNNING**. [Milestone](https://github.com/cardano-foundation/cardano-node-antithesis/milestone/2).
+Last reconciled: **2026-09-07T13:48:00Z**. Team: **RUNNING**. [Milestone](https://github.com/cardano-foundation/cardano-node-antithesis/milestone/2).
 
-M2 ownership is restored and the Daily Amaru lane is active, but the product outcome remains 0/7 unattended successful days. PR #239 is merged on cna main 6711c4ab8fe02f6418897b73bf42ca41e6efa697; the first scheduled run carrying it is due on 2026-09-08. The latest cardano-node testnet run completed 180 minutes with 68/69 properties passing; its only failure is the known stale-image property, whose issue-236 implementation/disposition remains an operator decision.
+Operator-directed one-week delivery reset, Sep 7: first real one-hour Amaru run by Sep 9 14:00 UTC; daily scheduling and failure handling by Sep 11; verified unattended delivery by Sep 14 14:00 UTC. These are deadlines, not achieved outcomes: M2 remains 0/7. Reuse the existing path and connect its smallest missing pieces; comprehensive frameworks and unrelated Cardano-node work are deferred. The chart below retains the full M2 assurance scope, NOT the critical path for this week's reduced delivery. The governing recovery plan is https://github.com/cardano-foundation/cardano-node-antithesis/blob/milestones/.milestones/2/delivery-plan.md . Product observations below were checked earlier on Sep 7; this update changes priority, not run evidence.
 
 > Stories describe outcomes; tickets are delivery containers. The mapping is many-to-many. Unticketed work, decisions and standing obligations are named explicitly. A landed enabler does not mean the product outcome is delivered.
 
@@ -59,7 +59,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Dependencies:** No prerequisite story recorded; this is not dispatch authority.
 
-**Next:** Read the 2026-09-08 scheduled run when it completes; do not force or rerun it.
+**Next:** Recover the actual executable sequence and connect the smallest missing joins now; also read the Sep 8 schedule. Do not wait for the schedule as the sole workstream or force a rerun.
 
 **Evidence:** [PR #239](https://github.com/cardano-foundation/cardano-node-antithesis/pull/239), [Latest scheduled controller run 34083416756](https://github.com/cardano-foundation/cardano-node-antithesis/actions/runs/34083416756)
 
@@ -75,7 +75,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Dependencies:** [M2-S01: Detect and process an upstream Amaru change each UTC day](#m2-s01)
 
-**Next:** After the active observation slice settles, resume #75 from durable state and complete the publication/App-probe contract before #79.
+**Next:** Complete the minimum exact-digest handoff consumed by the real Amaru harness; reuse #75/#79 work without making full-ticket closure a prerequisite for an integrated run.
 
 **Evidence:** [Bootstrap PR #113](https://github.com/lambdasistemi/amaru-bootstrap/pull/113)
 
@@ -91,7 +91,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Dependencies:** [M2-S02: Publish a validated Amaru image handoff](#m2-s02)
 
-**Next:** Commission #208 after the image-handoff contract is available; keep #110 visible as a required proof-instrument repair.
+**Next:** This week retain a concrete real-image compatibility and progress check. Defer the comprehensive interface-census/mutation framework; this full-assurance story remains open and must not prevent a narrower honestly labelled run.
 
 **Evidence:** No completion evidence claimed.
 
@@ -99,7 +99,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **As the test operator, I want the daily controller to repin the validated image digest and launch Antithesis automatically, so that the new Amaru artifact is tested under faults rather than merely built.**
 
-**Tracking:** Ticketed. The launch step depends on both the published handoff and an interface-drift guard. [cna#207](https://github.com/cardano-foundation/cardano-node-antithesis/issues/207).
+**Tracking:** Ticketed. Repin-and-launch is the immediate recovery objective. The dependencies below describe full M2 assurance, not a requirement to finish comprehensive frameworks before the week's concrete, honestly labelled real-image run. [cna#207](https://github.com/cardano-foundation/cardano-node-antithesis/issues/207).
 
 **Now — planned:** No M2 Amaru Antithesis launch has occurred yet, so the milestone streak remains 0/7.
 
@@ -107,7 +107,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Dependencies:** [M2-S02: Publish a validated Amaru image handoff](#m2-s02); [M2-S03: Alarm when the harness no longer matches Amaru](#m2-s03)
 
-**Next:** Begin only after M2-S02 and M2-S03 provide their enforced producer and coverage contracts.
+**Next:** Immediate first-run objective: integrate the validated digest and existing Amaru harness, with concrete compatibility/progress checks, for the Sep 9 checkpoint. Full framework closure is not this week's prerequisite; launch/spend approvals remain required.
 
 **Evidence:** No completion evidence claimed.
 
@@ -132,7 +132,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Dependencies:** [M2-S01: Detect and process an upstream Amaru change each UTC day](#m2-s01)
 
-**Next:** Use the 2026-09-08 scheduled run as the next observation, then sequence the watchdog and per-property work without forcing a run.
+**Next:** Deliver minimal durable per-property results and loud missing/failed/partial terminals as part of the daily path. Reuse an adequate alarm; no new general monitoring platform.
 
 **Evidence:** [PR #239 merged](https://github.com/cardano-foundation/cardano-node-antithesis/pull/239), [PR #238 structural dry-run failure](https://github.com/cardano-foundation/cardano-node-antithesis/actions/runs/33765114074)
 
@@ -148,7 +148,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Dependencies:** [M2-S01: Detect and process an upstream Amaru change each UTC day](#m2-s01)
 
-**Next:** Let the epic owner supervise the active slice; the M2 desk must not contact its ticket owner or commit owner directly.
+**Next:** Keep only the repair needed for daily correctness, with prior failures still red. Epic owner checkpoints the active slice safely and preserves frozen evidence before any re-scope.
 
 **Evidence:** No completion evidence claimed.
 
@@ -164,7 +164,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Dependencies:** No prerequisite story recorded; this is not dispatch authority.
 
-**Next:** Place #140 explicitly in the post-daily-hardening queue or seek an operator priority change; do not let it disappear from M2 again.
+**Next:** Deferred from this week's delivery; keep OPEN for full M2. Re-enter the critical path only on concrete evidence it blocks the real Amaru run.
 
 **Evidence:** [Issue #140 evidence](https://github.com/cardano-foundation/cardano-node-antithesis/issues/140)
 
@@ -180,7 +180,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Dependencies:** No prerequisite story recorded; this is not dispatch authority.
 
-**Next:** Operator chooses PR #238 disposition and whether issue #236 receives a fresh standalone ticket owner; no M2 merge or restart is authorised meanwhile.
+**Next:** Separate operator decision, deferred from the Amaru delivery week. Keep PR #238 unmerged; no implicit restart or closure.
 
 **Evidence:** [Scheduled run 34095717978](https://github.com/cardano-foundation/cardano-node-antithesis/actions/runs/34095717978), [PR #238](https://github.com/cardano-foundation/cardano-node-antithesis/pull/238)
 
@@ -204,7 +204,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Dependencies:** [M2-S04: Repin the validated image and launch one hour of fault injection](#m2-s04); [M2-S05: Report every controller and Antithesis terminal honestly](#m2-s05); [M2-S06: Keep a successful no-op distinguishable from a failed attempt](#m2-s06); [M2-S07: Make fork-depth failures mean producer divergence](#m2-s07); [M2-S08: Keep the cardano-node testnet software image recent](#m2-s08)
 
-**Next:** Keep the outcome test frozen, start day 1 only on a real full-path scheduled success, and reforecast only after that evidence exists.
+**Next:** First deliver the reduced daily capability by Sep 14. The seven-successful-day streak and full independent assurance remain separate and unsatisfied; no MILESTONE-COMPLETE claim from the week's delivery.
 
 **Evidence:** No completion evidence claimed.
 
@@ -220,7 +220,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Dependencies:** [M2-S01: Detect and process an upstream Amaru change each UTC day](#m2-s01)
 
-**Next:** Wait for the scheduled event; the epic owner journals the actual outcome and escalates contradictions to the M2 desk.
+**Next:** Read Sep 8's scheduled outcome without forcing it, while the integrated implementation proceeds. Escalate any launch or merge authority gap in the first delivery handback.
 
 **Evidence:** [PR #239 merge](https://github.com/cardano-foundation/cardano-node-antithesis/pull/239)
 
@@ -236,7 +236,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Dependencies:** No prerequisite story recorded; this is not dispatch authority.
 
-**Next:** Keep the boundary in every child brief, audit externally visible artifacts at each acceptance transition, and commission the declared-red registry after the daily path is operating.
+**Next:** Keep failures visible and evidence operator-ready; defer the general registry mechanism, not honest reporting or preservation of reds.
 
 **Evidence:** No completion evidence claimed.
 
@@ -244,6 +244,6 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 This page and its Gantt are generated from the adjacent story register. The milestone owner must reconcile it on material state changes and before handoff. Updating the timestamp alone is not reconciliation. A normal debrief reads this page; an authorised state sweep updates and publishes it. If publication is blocked, the desk must name the stale publication and pending changes.
 
-Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `269c40edcfb968a7be19594857e513ee846a5e5d0f98eeac82aad8736854fd02`.
+Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `e9999651eaee9522888c32f122dc6218655eed7717d82dfc6786ed847fa98cb4`.
 
 <!-- Generated by debrief/scripts/render-milestone.mjs; edit the JSON register, then regenerate. -->

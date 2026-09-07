@@ -3,7 +3,7 @@
   "title": "M2 — Amaru tested routinely under fault injection",
   "milestoneUrl": "https://github.com/cardano-foundation/cardano-node-antithesis/milestone/2",
   "wikiUrl": "https://github.com/cardano-foundation/cardano-node-antithesis/wiki/M2-State",
-  "updatedAt": "2026-09-07T11:34:50Z",
+  "updatedAt": "2026-09-07T11:53:53Z",
   "operationalState": "running",
   "summary": "M2 ownership is restored and the Daily Amaru lane is active, but the product outcome remains 0/7 unattended successful days. PR #239 is merged on cna main 6711c4ab8fe02f6418897b73bf42ca41e6efa697; the first scheduled run carrying it is due on 2026-09-08. The latest cardano-node testnet run completed 180 minutes with 68/69 properties passing; its only failure is the known stale-image property, whose issue-236 implementation/disposition remains an operator decision.",
   "groups": [
@@ -367,10 +367,10 @@
     {
       "id": "M2-S11",
       "group": "outcome-assurance",
-      "title": "Prepare operator-ready evidence without publishing as the operator",
+      "title": "Prepare operator-ready evidence and preserve declared reds",
       "persona": "the human operator",
-      "want": "each new red to arrive as a bounded evidence packet while external publication remains exclusively human",
-      "benefit": "incidents are actionable without agents speaking to third parties in the operator's name",
+      "want": "each new red to arrive as a bounded evidence packet and remain declared until its fix is verified while external publication stays exclusively human",
+      "benefit": "incidents remain actionable and visible without agents speaking to third parties in the operator's name",
       "kind": "operation",
       "tracking": {
         "kind": "standing",
@@ -379,9 +379,9 @@
       },
       "owner": "M2 owner and cna#205 epic owner at their respective altitudes",
       "state": "standing",
-      "summary": "No upstream issue, PR comment or human-facing publication is authorised for agents. Evidence and open decisions stay in governed journals, handoffs, the home repository milestone branch and this public milestone view.",
-      "acceptance": "Every new red is classified and packaged for the operator within 24 hours; no agent posts externally, and unknowns remain explicit rather than suppressed.",
-      "next": "Keep the boundary in every child brief and audit externally visible artifacts at each acceptance transition.",
+      "summary": "No upstream issue, PR comment or human-facing publication is authorised for agents. Evidence and open decisions stay in governed journals, handoffs, the home repository milestone branch and this public milestone view. The permanent declared-red registry mechanism is still unenforced and must remain visible as a scheduled gap.",
+      "acceptance": "Every new red is classified and packaged for the operator within 24 hours; no agent posts externally; unknowns remain explicit; and a declared red can be cleared only by a recorded decision bound to verified fix evidence.",
+      "next": "Keep the boundary in every child brief, audit externally visible artifacts at each acceptance transition, and commission the declared-red registry after the daily path is operating.",
       "dependencies": [],
       "evidence": []
     }

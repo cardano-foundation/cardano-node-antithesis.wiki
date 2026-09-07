@@ -1,6 +1,6 @@
 # M2 — Amaru tested routinely under fault injection
 
-Last reconciled: **2026-09-07T11:34:50Z**. Team: **RUNNING**. [Milestone](https://github.com/cardano-foundation/cardano-node-antithesis/milestone/2).
+Last reconciled: **2026-09-07T11:53:53Z**. Team: **RUNNING**. [Milestone](https://github.com/cardano-foundation/cardano-node-antithesis/milestone/2).
 
 M2 ownership is restored and the Daily Amaru lane is active, but the product outcome remains 0/7 unattended successful days. PR #239 is merged on cna main 6711c4ab8fe02f6418897b73bf42ca41e6efa697; the first scheduled run carrying it is due on 2026-09-08. The latest cardano-node testnet run completed 180 minutes with 68/69 properties passing; its only failure is the known stale-image property, whose issue-236 implementation/disposition remains an operator decision.
 
@@ -33,7 +33,7 @@ gantt
     section Outcome and operational assurance
     M2-S09 Sustain seven unattended successful daily observations [blocked] :crit, M2-S09, 2025-01-05, 1d
     M2-S10 Observe the next scheduled Daily Amaru run without fishing for green [standing] :milestone, M2-S10, 2025-01-02, 0d
-    M2-S11 Prepare operator-ready evidence without publishing as the operator [standing] :milestone, M2-S11, 2025-01-01, 0d
+    M2-S11 Prepare operator-ready evidence and preserve declared reds [standing] :milestone, M2-S11, 2025-01-01, 0d
 ```
 
 State key: **landed/delivered** = evidence linked; **review/ready** = not landed; **blocked/decision** = unresolved prerequisite; **planned** = not commissioned; **standing** = continuing obligation.
@@ -190,7 +190,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 |---|---|---|---|---|
 | [M2-S09 Sustain seven unattended successful daily observations](#m2-s09) | outcome | Ticketed — [cna#205](https://github.com/cardano-foundation/cardano-node-antithesis/issues/205) | blocked | M2 owner |
 | [M2-S10 Observe the next scheduled Daily Amaru run without fishing for green](#m2-s10) | operation | Standing obligation | standing | cna#205 epic owner |
-| [M2-S11 Prepare operator-ready evidence without publishing as the operator](#m2-s11) | operation | Standing obligation | standing | M2 owner and cna#205 epic owner at their respective altitudes |
+| [M2-S11 Prepare operator-ready evidence and preserve declared reds](#m2-s11) | operation | Standing obligation | standing | M2 owner and cna#205 epic owner at their respective altitudes |
 
 ### M2-S09
 
@@ -226,17 +226,17 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 ### M2-S11
 
-**As the human operator, I want each new red to arrive as a bounded evidence packet while external publication remains exclusively human, so that incidents are actionable without agents speaking to third parties in the operator's name.**
+**As the human operator, I want each new red to arrive as a bounded evidence packet and remain declared until its fix is verified while external publication stays exclusively human, so that incidents remain actionable and visible without agents speaking to third parties in the operator's name.**
 
 **Tracking:** Standing obligation. This is a standing milestone obligation from the ratified outcome and the 2026-08-06 publication ruling.
 
-**Now — standing:** No upstream issue, PR comment or human-facing publication is authorised for agents. Evidence and open decisions stay in governed journals, handoffs, the home repository milestone branch and this public milestone view.
+**Now — standing:** No upstream issue, PR comment or human-facing publication is authorised for agents. Evidence and open decisions stay in governed journals, handoffs, the home repository milestone branch and this public milestone view. The permanent declared-red registry mechanism is still unenforced and must remain visible as a scheduled gap.
 
-**Acceptance:** Every new red is classified and packaged for the operator within 24 hours; no agent posts externally, and unknowns remain explicit rather than suppressed.
+**Acceptance:** Every new red is classified and packaged for the operator within 24 hours; no agent posts externally; unknowns remain explicit; and a declared red can be cleared only by a recorded decision bound to verified fix evidence.
 
 **Dependencies:** No prerequisite story recorded; this is not dispatch authority.
 
-**Next:** Keep the boundary in every child brief and audit externally visible artifacts at each acceptance transition.
+**Next:** Keep the boundary in every child brief, audit externally visible artifacts at each acceptance transition, and commission the declared-red registry after the daily path is operating.
 
 **Evidence:** No completion evidence claimed.
 
@@ -244,6 +244,6 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 This page and its Gantt are generated from the adjacent story register. The milestone owner must reconcile it on material state changes and before handoff. Updating the timestamp alone is not reconciliation. A normal debrief reads this page; an authorised state sweep updates and publishes it. If publication is blocked, the desk must name the stale publication and pending changes.
 
-Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `a3d28250d1062313485e36c15d48edfd8e18455bd61ba05cd4ba017efba53c2c`.
+Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `269c40edcfb968a7be19594857e513ee846a5e5d0f98eeac82aad8736854fd02`.
 
 <!-- Generated by debrief/scripts/render-milestone.mjs; edit the JSON register, then regenerate. -->

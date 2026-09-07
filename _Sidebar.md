@@ -1,3 +1,7 @@
+**Milestones**
+
+- [M2 — Amaru routine fault injection](M2-State)
+
 **Logbook**
 
 - 2026

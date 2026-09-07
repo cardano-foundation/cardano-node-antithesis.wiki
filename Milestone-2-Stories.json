@@ -1,0 +1,389 @@
+{
+  "schema": "milestone-stories/v1",
+  "title": "M2 — Amaru tested routinely under fault injection",
+  "milestoneUrl": "https://github.com/cardano-foundation/cardano-node-antithesis/milestone/2",
+  "wikiUrl": "https://github.com/cardano-foundation/cardano-node-antithesis/wiki/M2-State",
+  "updatedAt": "2026-09-07T11:34:50Z",
+  "operationalState": "running",
+  "summary": "M2 ownership is restored and the Daily Amaru lane is active, but the product outcome remains 0/7 unattended successful days. PR #239 is merged on cna main 6711c4ab8fe02f6418897b73bf42ca41e6efa697; the first scheduled run carrying it is due on 2026-09-08. The latest cardano-node testnet run completed 180 minutes with 68/69 properties passing; its only failure is the known stale-image property, whose issue-236 implementation/disposition remains an operator decision.",
+  "groups": [
+    {
+      "id": "daily-path",
+      "title": "Unattended daily path"
+    },
+    {
+      "id": "signal-integrity",
+      "title": "Signal and verdict integrity"
+    },
+    {
+      "id": "outcome-assurance",
+      "title": "Outcome and operational assurance"
+    }
+  ],
+  "stories": [
+    {
+      "id": "M2-S01",
+      "group": "daily-path",
+      "title": "Detect and process an upstream Amaru change each UTC day",
+      "persona": "the test operator",
+      "want": "the controller to notice a changed Amaru main and start the governed candidate path without human intervention",
+      "benefit": "upstream changes are exercised promptly instead of waiting for manual coordination",
+      "kind": "enabler",
+      "tracking": {
+        "kind": "ticketed",
+        "tickets": [
+          {
+            "label": "cna#205",
+            "url": "https://github.com/cardano-foundation/cardano-node-antithesis/issues/205"
+          },
+          {
+            "label": "cna#210",
+            "url": "https://github.com/cardano-foundation/cardano-node-antithesis/issues/210"
+          }
+        ],
+        "note": "The walking skeleton and daily trigger are landed, while the full governed path is still being hardened under the epic."
+      },
+      "owner": "cna#205 epic owner",
+      "state": "in-progress",
+      "summary": "The controller runs on schedule and produced the validated Amaru candidate behind bootstrap PR #113. The last five scheduled controller runs are red; PR #239 removed the observation-window false negative and moved cna main to 6711c4ab8fe02f6418897b73bf42ca41e6efa697.",
+      "acceptance": "On an Amaru-main change, one scheduled daily run enters the candidate path unattended; unchanged days are observably safe no-ops and failed attempts remain loud red.",
+      "next": "Read the 2026-09-08 scheduled run when it completes; do not force or rerun it.",
+      "dependencies": [],
+      "evidence": [
+        {
+          "label": "PR #239",
+          "url": "https://github.com/cardano-foundation/cardano-node-antithesis/pull/239"
+        },
+        {
+          "label": "Latest scheduled controller run 34083416756",
+          "url": "https://github.com/cardano-foundation/cardano-node-antithesis/actions/runs/34083416756"
+        }
+      ]
+    },
+    {
+      "id": "M2-S02",
+      "group": "daily-path",
+      "title": "Publish a validated Amaru image handoff",
+      "persona": "the downstream harness",
+      "want": "a validated image tag, digest and provenance handoff from each accepted Amaru bump",
+      "benefit": "the fault-injection configuration consumes the exact artifact that passed bootstrap validation",
+      "kind": "product",
+      "tracking": {
+        "kind": "ticketed",
+        "tickets": [
+          {
+            "label": "amaru-bootstrap#75",
+            "url": "https://github.com/lambdasistemi/amaru-bootstrap/issues/75"
+          },
+          {
+            "label": "amaru-bootstrap PR #76",
+            "url": "https://github.com/lambdasistemi/amaru-bootstrap/pull/76"
+          },
+          {
+            "label": "amaru-bootstrap#79",
+            "url": "https://github.com/lambdasistemi/amaru-bootstrap/issues/79"
+          }
+        ],
+        "note": "PR #76 contains partial accepted work, but the App probe, publication leg and finalization remain; #79 owns the first real handoff exercise."
+      },
+      "owner": "cna#205 epic owner through a fresh amaru-bootstrap ticket owner",
+      "state": "in-progress",
+      "summary": "Bootstrap PR #113 head 0fa91d18e98e6593079012135df8b72e61a337eb is open with Build Gate, Live Bootstrap Producer and deploy all green. The reusable image-handoff product contract itself is still unpublished because PR #76 remains draft.",
+      "acceptance": "A consumer-visible handoff binds tag, digest, source provenance and successful bootstrap checks, and its real publication boundary is exercised.",
+      "next": "After the active observation slice settles, resume #75 from durable state and complete the publication/App-probe contract before #79.",
+      "dependencies": [
+        "M2-S01"
+      ],
+      "evidence": [
+        {
+          "label": "Bootstrap PR #113",
+          "url": "https://github.com/lambdasistemi/amaru-bootstrap/pull/113"
+        }
+      ]
+    },
+    {
+      "id": "M2-S03",
+      "group": "daily-path",
+      "title": "Alarm when the harness no longer matches Amaru",
+      "persona": "the test operator",
+      "want": "interface drift between current Amaru and its mocks, compose wiring and sidecars to stop the daily path loudly",
+      "benefit": "a vacuous green cannot be mistaken for coverage of current upstream behavior",
+      "kind": "enabler",
+      "tracking": {
+        "kind": "ticketed",
+        "tickets": [
+          {
+            "label": "cna#208",
+            "url": "https://github.com/cardano-foundation/cardano-node-antithesis/issues/208"
+          },
+          {
+            "label": "amaru-bootstrap#110",
+            "url": "https://github.com/lambdasistemi/amaru-bootstrap/issues/110"
+          }
+        ],
+        "note": "#208 owns the cross-repository interface guard; #110 is the open mutation-harness adequacy gap disclosed by the daily lane."
+      },
+      "owner": "cna#205 epic owner",
+      "state": "planned",
+      "summary": "Several seam checks are landed, but the complete current-main coverage alarm remains unenforced and #208 has not started.",
+      "acceptance": "A discoverable interface census is non-empty, crosses the real boundary, and seeded drift plus mutation controls make the guard fail for the intended reason.",
+      "next": "Commission #208 after the image-handoff contract is available; keep #110 visible as a required proof-instrument repair.",
+      "dependencies": [
+        "M2-S02"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "M2-S04",
+      "group": "daily-path",
+      "title": "Repin the validated image and launch one hour of fault injection",
+      "persona": "the test operator",
+      "want": "the daily controller to repin the validated image digest and launch Antithesis automatically",
+      "benefit": "the new Amaru artifact is tested under faults rather than merely built",
+      "kind": "product",
+      "tracking": {
+        "kind": "ticketed",
+        "tickets": [
+          {
+            "label": "cna#207",
+            "url": "https://github.com/cardano-foundation/cardano-node-antithesis/issues/207"
+          }
+        ],
+        "note": "The launch step depends on both the published handoff and an interface-drift guard."
+      },
+      "owner": "cna#205 epic owner",
+      "state": "planned",
+      "summary": "No M2 Amaru Antithesis launch has occurred yet, so the milestone streak remains 0/7.",
+      "acceptance": "The exact validated digest is pinned in the harness and a one-hour fault-enabled Antithesis run is launched unattended with its run identity retained.",
+      "next": "Begin only after M2-S02 and M2-S03 provide their enforced producer and coverage contracts.",
+      "dependencies": [
+        "M2-S02",
+        "M2-S03"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "M2-S05",
+      "group": "signal-integrity",
+      "title": "Report every controller and Antithesis terminal honestly",
+      "persona": "the operator reading the daily signal",
+      "want": "missing, pending, failed and partial runs to have distinct loud verdicts and durable per-property receipts",
+      "benefit": "a red night says what failed and a dead schedule cannot look healthy",
+      "kind": "product",
+      "tracking": {
+        "kind": "ticketed",
+        "tickets": [
+          {
+            "label": "cna#206",
+            "url": "https://github.com/cardano-foundation/cardano-node-antithesis/issues/206"
+          },
+          {
+            "label": "cna#232",
+            "url": "https://github.com/cardano-foundation/cardano-node-antithesis/issues/232"
+          },
+          {
+            "label": "cna PR #233",
+            "url": "https://github.com/cardano-foundation/cardano-node-antithesis/pull/233"
+          },
+          {
+            "label": "cna PR #239",
+            "url": "https://github.com/cardano-foundation/cardano-node-antithesis/pull/239"
+          }
+        ],
+        "note": "#234/#235/#239 improved observation and classification; the external absence watchdog, per-property publication and general run-level loudness remain open."
+      },
+      "owner": "cna#205 epic owner",
+      "state": "in-progress",
+      "summary": "PR #239 is merged, but the latest scheduled run predates it and failed. PR #233 is still draft, so a dead daily schedule is not yet independently alarmed, and the structural slice-fence defect still makes unrelated PR #238 red.",
+      "acceptance": "Every terminal path emits a caller-visible cause, a missing schedule is detected externally, per-property results are published, and each detector has a negative control that proves it can fail.",
+      "next": "Use the 2026-09-08 scheduled run as the next observation, then sequence the watchdog and per-property work without forcing a run.",
+      "dependencies": [
+        "M2-S01"
+      ],
+      "evidence": [
+        {
+          "label": "PR #239 merged",
+          "url": "https://github.com/cardano-foundation/cardano-node-antithesis/pull/239"
+        },
+        {
+          "label": "PR #238 structural dry-run failure",
+          "url": "https://github.com/cardano-foundation/cardano-node-antithesis/actions/runs/33765114074"
+        }
+      ]
+    },
+    {
+      "id": "M2-S06",
+      "group": "signal-integrity",
+      "title": "Keep a successful no-op distinguishable from a failed attempt",
+      "persona": "the daily controller operator",
+      "want": "every successful outcome to leave the next night distinguishable from failure while genuine failed attempts stay red",
+      "benefit": "normal awaiting or unchanged states do not create false incidents",
+      "kind": "enabler",
+      "tracking": {
+        "kind": "unticketed",
+        "tickets": [],
+        "note": "A governed cna#205 slice is active without a GitHub issue by design; its output is a draft PR and no upstream comment or issue is authorised."
+      },
+      "owner": "cna#205 epic owner",
+      "state": "in-progress",
+      "summary": "The active t-unchanged-head slice starts from 6711c4ab8fe02f6418897b73bf42ca41e6efa697. It must preserve asymmetry for failed attempts and quantify over all discovered exit-zero outcomes rather than special-case AWAITING.",
+      "acceptance": "A can-fail executable control discovers every exit-zero outcome, proves each records enough state for the next run, and separately proves a failed attempt remains red.",
+      "next": "Let the epic owner supervise the active slice; the M2 desk must not contact its ticket owner or commit owner directly.",
+      "dependencies": [
+        "M2-S01"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "M2-S07",
+      "group": "signal-integrity",
+      "title": "Make fork-depth failures mean producer divergence",
+      "persona": "a protocol engineer reading fault-injection findings",
+      "want": "the cluster fork-depth property to exclude stale relay lag and normalize host identities",
+      "benefit": "a critical fork finding proves producer divergence instead of an unrelated relay-liveness condition",
+      "kind": "product",
+      "tracking": {
+        "kind": "ticketed",
+        "tickets": [
+          {
+            "label": "cna#140",
+            "url": "https://github.com/cardano-foundation/cardano-node-antithesis/issues/140"
+          }
+        ],
+        "note": "This open issue is explicitly assigned to milestone 2 and was absent from the old M2 control ledger."
+      },
+      "owner": "M2 owner; standalone lane not commissioned",
+      "state": "planned",
+      "summary": "The current property can include a stale relay in the common-ancestor calculation and overstate the evidence. No active owner or accepted repair is recorded.",
+      "acceptance": "Tests keep stale relay lag out of producer fork depth, normalize equivalent host labels, retain a separate relay signal, fail for a real producer divergence at depth k or greater, and bind k to generated genesis.",
+      "next": "Place #140 explicitly in the post-daily-hardening queue or seek an operator priority change; do not let it disappear from M2 again.",
+      "dependencies": [],
+      "evidence": [
+        {
+          "label": "Issue #140 evidence",
+          "url": "https://github.com/cardano-foundation/cardano-node-antithesis/issues/140"
+        }
+      ]
+    },
+    {
+      "id": "M2-S08",
+      "group": "signal-integrity",
+      "title": "Keep the cardano-node testnet software image recent",
+      "persona": "the operator interpreting scheduled Antithesis runs",
+      "want": "the testnet configuration to exercise a recent intended cardano-node image",
+      "benefit": "the freshness property reflects maintained test inputs instead of failing every otherwise healthy run",
+      "kind": "enabler",
+      "tracking": {
+        "kind": "decision",
+        "tickets": [
+          {
+            "label": "cna#236",
+            "url": "https://github.com/cardano-foundation/cardano-node-antithesis/issues/236"
+          },
+          {
+            "label": "cna PR #238",
+            "url": "https://github.com/cardano-foundation/cardano-node-antithesis/pull/238"
+          }
+        ],
+        "note": "The operator owns whether to dispose, re-cut or resume this lane; PR #238 is specs-only and red, so it must not be merged as an implementation."
+      },
+      "owner": "Operator decision; M2 records the evidence",
+      "state": "decision",
+      "summary": "Scheduled run 34095717978 completed 180 minutes with 68/69 properties passing. Its only failure was Recent software version provided with 12 concrete stale-image counterexamples. PR #238 head b931bd429af37716419f76f8fadcfed9759f3824 is open draft, contains planning work rather than the intended rotation, and its Daily Amaru dry run is red on a structural foreign-slice fence.",
+      "acceptance": "A freshly governed candidate updates the intended image identity, the real scheduled testnet run passes the freshness property, and functional properties remain assessed rather than suppressed.",
+      "next": "Operator chooses PR #238 disposition and whether issue #236 receives a fresh standalone ticket owner; no M2 merge or restart is authorised meanwhile.",
+      "dependencies": [],
+      "evidence": [
+        {
+          "label": "Scheduled run 34095717978",
+          "url": "https://github.com/cardano-foundation/cardano-node-antithesis/actions/runs/34095717978"
+        },
+        {
+          "label": "PR #238",
+          "url": "https://github.com/cardano-foundation/cardano-node-antithesis/pull/238"
+        }
+      ]
+    },
+    {
+      "id": "M2-S09",
+      "group": "outcome-assurance",
+      "title": "Sustain seven unattended successful daily observations",
+      "persona": "the milestone stakeholder",
+      "want": "the full changed-Amaru-to-fault-injection path to succeed for seven consecutive UTC days",
+      "benefit": "routine operation is demonstrated as an outcome rather than inferred from merged enablers",
+      "kind": "outcome",
+      "tracking": {
+        "kind": "ticketed",
+        "tickets": [
+          {
+            "label": "cna#205",
+            "url": "https://github.com/cardano-foundation/cardano-node-antithesis/issues/205"
+          }
+        ],
+        "note": "The frozen milestone outcome remains 0/7; no lower-level green may substitute for the streak and published-artifact audit."
+      },
+      "owner": "M2 owner",
+      "state": "blocked",
+      "summary": "No M2 Amaru Antithesis launch has occurred. The streak cannot start until the image handoff, interface guard, launch, verdict and open signal-integrity contracts are operating together.",
+      "acceptance": "Seven consecutive unattended successful daily observations, followed by an independent outcome audit against the published artifact and the complete contract registry.",
+      "next": "Keep the outcome test frozen, start day 1 only on a real full-path scheduled success, and reforecast only after that evidence exists.",
+      "dependencies": [
+        "M2-S04",
+        "M2-S05",
+        "M2-S06",
+        "M2-S07",
+        "M2-S08"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "M2-S10",
+      "group": "outcome-assurance",
+      "title": "Observe the next scheduled Daily Amaru run without fishing for green",
+      "persona": "the milestone operator",
+      "want": "the first schedule carrying PR #239 to be read once it completes and journaled with exact identity",
+      "benefit": "the next verdict is independent scheduled evidence rather than a manually induced proxy",
+      "kind": "operation",
+      "tracking": {
+        "kind": "standing",
+        "tickets": [],
+        "note": "The cna#205 epic owner owns the read duty for the 2026-09-08 cron; the redundant lane-operations role was retired."
+      },
+      "owner": "cna#205 epic owner",
+      "state": "standing",
+      "summary": "The cron is 04:17Z and recent GitHub schedules have landed around 04:27–04:31Z. cna main moved from fe039ac5582081297b38709a6862083cc2fb6c00 to 6711c4ab8fe02f6418897b73bf42ca41e6efa697 after PR #239, so a fresh attempt is expected but not claimed.",
+      "acceptance": "Read the completed schedule event, record its run ID, exact head SHA, terminal and material contract evidence, and perform no rerun or manual dispatch.",
+      "next": "Wait for the scheduled event; the epic owner journals the actual outcome and escalates contradictions to the M2 desk.",
+      "dependencies": [
+        "M2-S01"
+      ],
+      "evidence": [
+        {
+          "label": "PR #239 merge",
+          "url": "https://github.com/cardano-foundation/cardano-node-antithesis/pull/239"
+        }
+      ]
+    },
+    {
+      "id": "M2-S11",
+      "group": "outcome-assurance",
+      "title": "Prepare operator-ready evidence without publishing as the operator",
+      "persona": "the human operator",
+      "want": "each new red to arrive as a bounded evidence packet while external publication remains exclusively human",
+      "benefit": "incidents are actionable without agents speaking to third parties in the operator's name",
+      "kind": "operation",
+      "tracking": {
+        "kind": "standing",
+        "tickets": [],
+        "note": "This is a standing milestone obligation from the ratified outcome and the 2026-08-06 publication ruling."
+      },
+      "owner": "M2 owner and cna#205 epic owner at their respective altitudes",
+      "state": "standing",
+      "summary": "No upstream issue, PR comment or human-facing publication is authorised for agents. Evidence and open decisions stay in governed journals, handoffs, the home repository milestone branch and this public milestone view.",
+      "acceptance": "Every new red is classified and packaged for the operator within 24 hours; no agent posts externally, and unknowns remain explicit rather than suppressed.",
+      "next": "Keep the boundary in every child brief and audit externally visible artifacts at each acceptance transition.",
+      "dependencies": [],
+      "evidence": []
+    }
+  ]
+}

@@ -91,16 +91,13 @@ Issue: [#229][i229], [#231][i231]
 - Closed [#229][i229]
 - Closed [#231][i231]
 
-> **Week of Aug 24th** — With the daily scheduler now landing real production runs, attention turns to detecting when it goes silent. Monday opened a ticket for an independently scheduled watchdog that alarms on a missing previous-UTC-day receipt, with canonical alarm reconciliation and both positive and negative controls, and opened the matching PR — still gathering hosted exact-head alarm evidence ahead of merge as the week closes.
+> **Week of Aug 24th** — With the daily scheduler now landing real production runs, attention turns to detecting when it goes silent. Monday opened a ticket and a PR for an independently scheduled watchdog that alarms on a missing previous-UTC-day receipt, with canonical alarm reconciliation and both positive and negative controls. The PR stays open, waiting on hosted exact-head alarm evidence.
 
 ## Monday 24th
 
 ### Daily receipt watchdog (PV)
 
-Issue: [#232][i232]
-
-- Opened [ci: alarm on a missing daily receipt from an independent watchdog #232][i232]
-- Opened [ci: alarm on a missing daily receipt #233][233] — add an independently scheduled previous-UTC-day receipt watchdog with canonical alarm reconciliation and permanent negative/positive controls; hosted exact-head alarm evidence still pending before merge
+A daily run that stops reporting is indistinguishable from a quiet one, so [#232][i232] asks for a watchdog scheduled independently of the run it watches. [#233][233] implements it: it looks for the previous UTC day's receipt, raises a canonical alarm when it is missing, and carries permanent negative and positive controls. Hosted exact-head alarm evidence is still pending before merge.
 
 [217]: https://github.com/cardano-foundation/cardano-node-antithesis/pull/217
 [218]: https://github.com/cardano-foundation/cardano-node-antithesis/pull/218

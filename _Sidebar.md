@@ -5,7 +5,6 @@
 **Logbook**
 
 - 2026
-  - [W42](Antithesis-Report-2026-W42)
   - [October](Logbook-October-2026)
   - [September](Logbook-September-2026)
   - [August](Logbook-August-2026)
@@ -15,6 +14,7 @@
 
 - [Index](Antithesis-Reports)
 - 2026
+  - [W42](Antithesis-Report-2026-W42)
   - [W41](Antithesis-Report-2026-W41)
   - [W40](Antithesis-Report-2026-W40)
   - [W39](Antithesis-Report-2026-W39)

@@ -14,6 +14,7 @@
 
 - [Index](Antithesis-Reports)
 - 2026
+  - [W43](Antithesis-Report-2026-W43)
   - [W42](Antithesis-Report-2026-W42)
   - [W41](Antithesis-Report-2026-W41)
   - [W40](Antithesis-Report-2026-W40)
